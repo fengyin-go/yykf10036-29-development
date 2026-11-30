@@ -59,3 +59,14 @@ export async function loadOverview(): Promise<OverviewResult> {
   if (!response.ok) throw new Error('运营概览读取失败')
   return await response.json()
 }
+
+export type ArchiveEmptyState = {
+  has_open_rechecks: boolean
+  message: string
+}
+
+export async function loadArchiveEmptyState(): Promise<ArchiveEmptyState> {
+  const response = await request('/api/cross/archive-empty-state')
+  if (!response.ok) throw new Error('缺件重核说明读取失败')
+  return await response.json()
+}

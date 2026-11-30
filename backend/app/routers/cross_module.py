@@ -124,3 +124,32 @@ def expert_plan_revision(relic_name: str) -> dict[str, Any]:
         raise HTTPException(404, "必需模块不存在或方法未实现")
     result = svc.suggest_plan_revision(relic_name)
     return result
+
+
+@router.get("/archive-empty-state")
+def archive_empty_state() -> dict[str, Any]:
+    """档案归档空态说明：按缺件类别区分原图尚待找回与本轮需要重新采集。"""
+    svc = service_for("missing_recheck")
+    if not svc or not hasattr(svc, 'empty_state_explanation'):
+        raise HTTPException(404, "缺件重核清单模块不存在或方法未实现")
+    return svc.empty_state_explanation()
+
+
+@router.get("/archive-image-flow/{relic_name}")
+def archive_image_flow(relic_name: str) -> dict[str, Any]:
+    """影像采集→缺件重核→档案归档数据流：回顾某文物的档案依据。"""
+    arch_svc = service_for("archive_doc")
+    photo_svc = service_for("photogrammetry")
+    recheck_svc = service_for("missing_recheck")
+    if not arch_svc or not photo_svc or not recheck_svc:
+        raise HTTPException(404, "必需模块不存在")
+    archives = arch_svc.get_by_relic(relic_name) if hasattr(arch_svc, 'get_by_relic') else []
+    captures = photo_svc.get_by_subject(relic_name) if hasattr(photo_svc, 'get_by_subject') else []
+    rechecks = [row for row in recheck_svc.open_items() if row.get("采集对象") == relic_name] \
+        if hasattr(recheck_svc, 'open_items') else []
+    return {"relic": relic_name,
+            "archives": archives,
+            "captures": captures,
+            "open_rechecks": rechecks,
+            "has_archived_image": any(a.get("status") in ("已归档", "已调阅") for a in archives),
+            "has_suspended_archive": any(a.get("status") == "归档暂挂" for a in archives)}

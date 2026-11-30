@@ -11,7 +11,7 @@
 .
 ├── frontend/                 Vue 3 + Vite + TypeScript 前端
 │   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台
-│   ├── src/data/modules.ts              18个业务模块配置
+│   ├── src/data/modules.ts              21个业务模块配置
 │   ├── src/api/              统一请求封装
 │   └── vite.config.ts        dev server 配置（open: false）
 ├── backend/                  FastAPI（Python） 后端
@@ -64,6 +64,7 @@ npm run dev
 | 借展管理 | `loan_manage` | 借展单 | 借展单位、借展文物、借展期限 |
 | 专家会审 | `expert_review` | 会审记录 | 会审主题、参与专家、会审日期 |
 | 档案归档 | `archive_doc` | 档案 | 档案编号、档案类型、关联文物 |
+| 缺件重核清单 | `missing_recheck` | 重核单 | 采集对象、缺失视角、缺件类别 |
 | 捐赠记录 | `donation` | 捐赠单 | 捐赠方、捐赠文物、评估价值 |
 | 实训管理 | `internship` | 实训记录 | 实训主题、实训对象、指导教师 |
 | 宣传教育 | `outreach` | 活动 | 活动主题、受众群体、活动形式 |

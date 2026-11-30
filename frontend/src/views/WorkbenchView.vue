@@ -65,6 +65,9 @@
         <tr v-if="!rows.length">
           <td :colspan="meta.fields.length + 2" class="empty-state">
             暂无{{ meta.name }}数据，可先登记{{ meta.entity }}
+            <span v-if="meta.key === 'archive_doc' && emptyReason" class="empty-reason">
+              缺件原因：{{ emptyReason }}
+            </span>
           </td>
         </tr>
       </tbody>
@@ -100,6 +103,7 @@ import {
   createEntry,
   downloadEntries,
   listEntries,
+  loadArchiveEmptyState,
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
@@ -110,6 +114,7 @@ const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')
+const emptyReason = ref('')
 const filters = ref<Record<string, string>>({})
 const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
@@ -182,6 +187,12 @@ async function reload() {
     const payload = await listEntries(meta.key, filters.value)
     rows.value = payload.items
     total.value = payload.total
+    if (meta.key === 'archive_doc' && !payload.items.length) {
+      const emptyState = await loadArchiveEmptyState()
+      emptyReason.value = emptyState.has_open_rechecks ? emptyState.message : ''
+    } else {
+      emptyReason.value = ''
+    }
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '业务列表读取失败'
   }

@@ -43,6 +43,10 @@ class BaseModuleService:
     def get_entry(self, entry_id: int) -> dict[str, Any] | None:
         return store.find(self.MODULE, entry_id)
 
+    def validate_entry(self, values: dict[str, Any]) -> str | None:
+        """登记前的业务校验钩子：返回 None 表示通过，否则返回拒绝原因。"""
+        return None
+
     def create_entry(self, values: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
         missing = [
             field for field in self.REQUIRED_FIELDS

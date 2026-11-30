@@ -16,6 +16,7 @@ from app.services.research import ResearchService
 from app.services.loan_manage import LoanManageService
 from app.services.expert_review import ExpertReviewService
 from app.services.archive_doc import ArchiveDocService
+from app.services.missing_recheck import MissingRecheckService
 from app.services.donation import DonationService
 from app.services.internship import InternshipService
 from app.services.outreach import OutreachService
@@ -38,6 +39,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "loan_manage": LoanManageService(),
     "expert_review": ExpertReviewService(),
     "archive_doc": ArchiveDocService(),
+    "missing_recheck": MissingRecheckService(),
     "donation": DonationService(),
     "internship": InternshipService(),
     "outreach": OutreachService(),
